@@ -24,7 +24,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.6 }}
         >
-          Daisy · 数学系阿纯 · Signal Room
+          Daisy · 数学系阿纯 · 绯霞 Atelier
         </motion.p>
 
         <motion.h1

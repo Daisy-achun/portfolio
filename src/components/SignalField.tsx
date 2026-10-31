@@ -10,7 +10,7 @@ type Particle = {
   vx: number
   vy: number
   r: number
-  hue: number
+  warm: boolean
 }
 
 export function SignalField({ className }: Props) {
@@ -48,7 +48,7 @@ export function SignalField({ className }: Props) {
           vx: (Math.random() - 0.5) * 0.35,
           vy: (Math.random() - 0.5) * 0.35,
           r: 1.2 + Math.random() * 2.4,
-          hue: Math.random() > 0.55 ? 220 : 160,
+          warm: Math.random() > 0.45,
         })
       }
     }
@@ -70,9 +70,10 @@ export function SignalField({ className }: Props) {
         h * 0.45,
         Math.max(w, h) * 0.75,
       )
-      g.addColorStop(0, 'rgba(46, 230, 166, 0.18)')
-      g.addColorStop(0.35, 'rgba(31, 94, 255, 0.12)')
-      g.addColorStop(1, 'rgba(231, 237, 243, 0)')
+      g.addColorStop(0, 'rgba(255, 139, 122, 0.28)')
+      g.addColorStop(0.35, 'rgba(228, 93, 117, 0.16)')
+      g.addColorStop(0.7, 'rgba(240, 163, 94, 0.1)')
+      g.addColorStop(1, 'rgba(248, 233, 235, 0)')
       ctx.fillStyle = g
       ctx.fillRect(0, 0, w, h)
 
@@ -98,8 +99,9 @@ export function SignalField({ className }: Props) {
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle =
-          p.hue > 190 ? 'rgba(31, 94, 255, 0.55)' : 'rgba(46, 230, 166, 0.55)'
+        ctx.fillStyle = p.warm
+          ? 'rgba(228, 93, 117, 0.55)'
+          : 'rgba(240, 163, 94, 0.55)'
         ctx.fill()
       }
 
@@ -112,7 +114,7 @@ export function SignalField({ className }: Props) {
           const d2 = dx * dx + dy * dy
           if (d2 < 140 * 140) {
             const alpha = 1 - Math.sqrt(d2) / 140
-            ctx.strokeStyle = `rgba(11, 18, 32, ${0.08 * alpha})`
+            ctx.strokeStyle = `rgba(44, 22, 28, ${0.09 * alpha})`
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
