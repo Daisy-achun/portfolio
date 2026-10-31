@@ -1,40 +1,47 @@
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 
-const facts = [
-  {
-    k: 'Path',
-    v: 'HHU 数学本 · BJTU 计算机硕 · LLM research',
-  },
-  {
-    k: 'Community',
-    v: 'StartBuild 1000+ · 抖音 AI 创变者计划 · 北方赛区',
-  },
-  {
-    k: 'Wins',
-    v: '2026 创变者总决赛全国亚军 · 跨年黑客松最佳产品创意 · 奖金近 7w',
-  },
-  {
-    k: 'Loop',
-    v: '独立开发 → 自媒体宣发 → 用户反馈 → 迭代优化',
-  },
+const notes = [
+  { k: 'Path', v: 'HHU 数学本 · BJTU 计算机硕 · LLM' },
+  { k: 'Community', v: 'StartBuild 1000+ · 抖音创变者 · 北方赛区' },
+  { k: 'Wins', v: '创变者全国亚军 · 黑客松最佳产品创意 · 奖金近 7w' },
+  { k: 'Loop', v: '开发 → 宣发 → 反馈 → 迭代' },
 ]
 
 export function About() {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  })
+  const imgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+
   return (
-    <section className="section about" id="about">
-      <motion.div
-        className="about-grid"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.75 }}
-      >
-        <div className="about-copy">
-          <p className="eyebrow">About · 关于</p>
+    <section ref={ref} className="band about" id="about">
+      <div className="about-layout">
+        <motion.div
+          className="about-visual"
+          style={{ y: imgY }}
+          initial={{ opacity: 0, scale: 1.04 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 1 }}
+        >
+          <img src="/media/about-wash.jpg" alt="水彩花瓣与墨迹" />
+        </motion.div>
+
+        <motion.div
+          className="about-copy"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.75 }}
+        >
+          <p className="label">About · 关于</p>
           <h2>
             Math brain.
             <br />
-            Product hands.
+            Soft hands.
             <br />
             Crowd energy.
           </h2>
@@ -43,26 +50,20 @@ export function About() {
             0 实习经历拿到抖音实习 offer；独立电商与知识付费累计盈利 2w+。
           </p>
           <p className="muted">
-            I specialize in LLM apps, React/TS, Swift, and product design — and I
-            care just as much about gathering people as shipping features.
+            LLM apps · React/TS · Swift · product design — and gathering people
+            with as much care as shipping features.
           </p>
-        </div>
 
-        <ul className="about-facts">
-          {facts.map((f, i) => (
-            <motion.li
-              key={f.k}
-              initial={{ opacity: 0, x: 18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + i * 0.08, duration: 0.55 }}
-            >
-              <span>{f.k}</span>
-              <strong>{f.v}</strong>
-            </motion.li>
-          ))}
-        </ul>
-      </motion.div>
+          <dl className="about-notes">
+            {notes.map((n) => (
+              <div key={n.k}>
+                <dt>{n.k}</dt>
+                <dd>{n.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
+      </div>
     </section>
   )
 }
