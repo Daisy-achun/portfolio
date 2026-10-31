@@ -21,7 +21,7 @@ export const projects: Project[] = [
     blurbEn: 'AI focus companion. Full shipping loop from build to beta with 240+ testers.',
     tags: ['Swift', 'iOS', 'Product'],
     href: 'https://github.com/chx0506/PlotPlayer',
-    accent: '#1F5EFF',
+    accent: '#E45D75',
   },
   {
     id: 'verso',
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     blurbEn: 'Cross-video extraction and synthesis into one readable semantic view.',
     tags: ['HTML', 'LLM', 'Hackathon'],
     href: 'https://github.com/chx0506/VERSO',
-    accent: '#2EE6A6',
+    accent: '#F0A35E',
   },
   {
     id: 'xiaomi',
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     tags: ['App', 'Hardware', 'AI'],
     href: 'https://github.com/chx0506/xiaomi-app',
     live: 'https://aidol-s2.vercel.app',
-    accent: '#FF5A3C',
+    accent: '#FF8B7A',
   },
   {
     id: 'moonwave',
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     tags: ['TypeScript', 'Product'],
     href: 'https://github.com/chx0506/MoonWave',
     live: 'https://moon-wave.vercel.app',
-    accent: '#5B8CFF',
+    accent: '#D46A8A',
   },
   {
     id: 'pairread',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     blurbEn: 'Bilingual reading notes — capture, align EN/ZH, highlight, and remember.',
     tags: ['Swift', 'iOS', 'LLM'],
     href: 'https://github.com/chx0506/PairRead',
-    accent: '#0B1220',
+    accent: '#2C161C',
   },
   {
     id: 'knowledge-daily',
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     blurbEn: 'Personal daily from interest signals — spine, judgment, original links.',
     tags: ['TypeScript', 'Hackathon'],
     href: 'https://github.com/chx0506/knowledge-daily',
-    accent: '#1F5EFF',
+    accent: '#E45D75',
   },
   {
     id: 'flipbook',
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     tags: ['HTML', 'Narrative'],
     href: 'https://github.com/chx0506/bali-flipbook',
     live: 'https://chx0506.github.io/bali-flipbook/',
-    accent: '#2EE6A6',
+    accent: '#F0A35E',
   },
   {
     id: 'career',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'Demo'],
     href: 'https://github.com/chx0506/Career-Compass-demo',
     live: 'https://career-compass-demo-ten.vercel.app',
-    accent: '#FF5A3C',
+    accent: '#FF8B7A',
   },
 ]
 
