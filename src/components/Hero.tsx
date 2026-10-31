@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { SignalField } from './SignalField'
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -8,66 +7,70 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   })
-  const yBrand = useTransform(scrollYProgress, [0, 1], [0, 80])
-  const yCopy = useTransform(scrollYProgress, [0, 1], [0, 40])
-  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15])
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.18])
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 70])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   return (
-    <section ref={ref} className="hero" id="top" aria-label="Hero">
-      <SignalField className="hero-field" />
-      <div className="hero-wash" aria-hidden="true" />
+    <section ref={ref} className="hero" id="top">
+      <motion.div className="hero-media" style={{ y: imgY, scale: imgScale }} aria-hidden="true">
+        <img
+          src="/media/hero-atmosphere.jpg"
+          alt=""
+          className="hero-photo"
+        />
+        <div className="hero-veil" />
+      </motion.div>
 
-      <motion.div className="hero-inner" style={{ opacity }}>
+      <motion.div className="hero-content" style={{ y: contentY, opacity: contentOpacity }}>
         <motion.p
           className="hero-kicker"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
+          transition={{ delay: 0.2, duration: 0.7 }}
         >
-          Daisy · 数学系阿纯 · 绯霞 Atelier
+          Daisy · 数学系阿纯
         </motion.p>
 
         <motion.h1
           className="hero-brand"
-          style={{ y: yBrand }}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.32, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         >
           hx chen
         </motion.h1>
 
-        <motion.div className="hero-copy" style={{ y: yCopy }}>
-          <motion.p
-            className="hero-line"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.7 }}
-          >
-            能写代码，也能把故事讲完。
-          </motion.p>
-          <motion.p
-            className="hero-sub"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.7 }}
-          >
-            Builder · creator · community lead. Shipping LLM products, telling
-            stories, gathering people in Beijing.
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="hero-cta"
+        <motion.p
+          className="hero-line"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.65 }}
+          transition={{ delay: 0.55, duration: 0.75 }}
         >
-          <a className="btn btn-primary" href="#work">
-            See the work
+          能写代码，也能把故事讲完。
+        </motion.p>
+
+        <motion.p
+          className="hero-sub"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.68, duration: 0.7 }}
+        >
+          Builder · creator · community lead in Beijing.
+        </motion.p>
+
+        <motion.div
+          className="hero-actions"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.85, duration: 0.6 }}
+        >
+          <a className="text-link" href="#work">
+            看作品 <span aria-hidden="true">↓</span>
           </a>
           <a
-            className="btn btn-ghost"
+            className="text-link quiet"
             href="https://github.com/chx0506"
             target="_blank"
             rel="noreferrer"
@@ -75,17 +78,6 @@ export function Hero() {
             GitHub
           </a>
         </motion.div>
-      </motion.div>
-
-      <motion.div
-        className="hero-scroll"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1 }}
-        aria-hidden="true"
-      >
-        <span>scroll</span>
-        <i />
       </motion.div>
     </section>
   )

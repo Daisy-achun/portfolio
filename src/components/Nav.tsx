@@ -1,29 +1,20 @@
 import { motion } from 'framer-motion'
 
-const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#connect', label: 'Connect' },
-]
-
 export function Nav() {
   return (
     <motion.header
       className="nav"
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.9, delay: 0.1 }}
     >
-      <a className="nav-brand" href="#top" aria-label="hx chen home">
-        <span className="nav-mark" aria-hidden="true" />
+      <a className="nav-brand" href="#top">
         hx chen
       </a>
       <nav className="nav-links" aria-label="Primary">
-        {links.map((l) => (
-          <a key={l.href} href={l.href}>
-            {l.label}
-          </a>
-        ))}
+        <a href="#work">作品</a>
+        <a href="#about">关于</a>
+        <a href="#connect">联系</a>
       </nav>
     </motion.header>
   )
