@@ -1,0 +1,121 @@
+/* ——— Work ——— */
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto auto;
+  gap: 1rem 1.5rem;
+  align-items: baseline;
+  padding: 1.55rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease, padding-left 0.35s ease;
+}
+
+.project:hover {
+  background: linear-gradient(90deg, rgba(232, 180, 184, 0.22), transparent 70%);
+  padding-left: 0.55rem;
+}
+
+.project-code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--honey);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-body h3 {
+  margin: 0;
+  font-family: var(--font-cn);
+  font-weight: 650;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  align-items: baseline;
+}
+
+.project-body .en {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+
+.project-blurb {
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-size: 0.98rem;
+  max-width: 40rem;
+}
+
+.project-blurb .en {
+  display: none;
+}
+
+.project-meta {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.project-go {
+  font-size: 1.15rem;
+  color: var(--petal);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project:hover .project-go {
+  color: var(--berry);
+  transform: translate(2px, -2px);
+}
+
+.experiments {
+  margin-top: 3.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.experiments ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2rem;
+}
+
+.experiments a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.experiments a:hover {
+  border-bottom-color: var(--line);
+}
+
+.experiments em {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.experiments span {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}

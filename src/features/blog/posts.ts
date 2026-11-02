@@ -1,3 +1,8 @@
+/**
+ * Blog content loader.
+ * Drop a Markdown file in /content/blog — it shows up on /blog and the home teaser.
+ */
+
 export type PostMeta = {
   slug: string
   title: string
@@ -17,7 +22,7 @@ type Frontmatter = {
   lang?: string
 }
 
-const modules = import.meta.glob('../../content/blog/*.md', {
+const modules = import.meta.glob('../../../content/blog/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -67,35 +72,30 @@ function formatDisplayDate(iso: string) {
   }).format(d)
 }
 
-export function getAllPosts(): PostMeta[] {
-  return Object.entries(modules)
-    .map(([path, raw]) => {
-      const { data } = parseFrontmatter(raw)
-      const slug = slugFromPath(path)
-      return {
-        slug,
-        title: data.title ?? slug,
-        date: data.date ?? '1970-01-01',
-        excerpt: data.excerpt ?? '',
-        lang: data.lang,
-      }
-    })
-    .sort((a, b) => b.date.localeCompare(a.date))
-}
-
-export function getPost(slug: string): Post | undefined {
-  const entry = Object.entries(modules).find(([path]) => slugFromPath(path) === slug)
-  if (!entry) return undefined
-  const [, raw] = entry
-  const { data, body } = parseFrontmatter(raw)
+function toMeta(path: string, raw: string): PostMeta {
+  const { data } = parseFrontmatter(raw)
+  const slug = slugFromPath(path)
   return {
     slug,
     title: data.title ?? slug,
     date: data.date ?? '1970-01-01',
     excerpt: data.excerpt ?? '',
     lang: data.lang,
-    content: body,
   }
+}
+
+export function getAllPosts(): PostMeta[] {
+  return Object.entries(modules)
+    .map(([path, raw]) => toMeta(path, raw))
+    .sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export function getPost(slug: string): Post | undefined {
+  const entry = Object.entries(modules).find(([path]) => slugFromPath(path) === slug)
+  if (!entry) return undefined
+  const [path, raw] = entry
+  const { body } = parseFrontmatter(raw)
+  return { ...toMeta(path, raw), content: body }
 }
 
 export function displayDate(iso: string) {

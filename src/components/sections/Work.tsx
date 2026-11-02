@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
-import { experiments, projects } from '../data/projects'
+import { experiments, projects, site } from '@/content'
 
 export function Work() {
+  const { work } = site
+
   return (
     <section className="band work" id="work">
       <motion.header
@@ -11,11 +13,9 @@ export function Work() {
         viewport={{ once: true, amount: 0.6 }}
         transition={{ duration: 0.7 }}
       >
-        <p className="label">Selected work · 代表作</p>
-        <h2>Things I shipped — not slides.</h2>
-        <p className="lede">
-          从独立开发到黑客松，再到把场子撑起来。Products that left the laptop.
-        </p>
+        <p className="label">{work.label}</p>
+        <h2>{work.title}</h2>
+        <p className="lede">{work.lede}</p>
       </motion.header>
 
       <ol className="project-list">
@@ -62,7 +62,7 @@ export function Work() {
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
       >
-        <p className="label">Also experimenting</p>
+        <p className="label">{work.experimentsLabel}</p>
         <ul>
           {experiments.map((e) => (
             <li key={e.name}>

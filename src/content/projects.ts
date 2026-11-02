@@ -1,3 +1,8 @@
+/**
+ * Portfolio projects & experiments.
+ * Add a project here — Work section picks it up automatically.
+ */
+
 export type Project = {
   id: string
   code: string
@@ -9,6 +14,12 @@ export type Project = {
   meta: string
   href: string
   live?: string
+}
+
+export type Experiment = {
+  name: string
+  desc: string
+  href: string
 }
 
 export const projects: Project[] = [
@@ -106,7 +117,7 @@ export const projects: Project[] = [
   },
 ]
 
-export const experiments = [
+export const experiments: Experiment[] = [
   { name: 'term-float', desc: '商业名词大白话悬浮球', href: 'https://github.com/chx0506/term-float' },
   { name: 'video-to-flipbook', desc: '视频转插画翻页书', href: 'https://github.com/chx0506/video-to-flipbook' },
   { name: 'doc-html5-visuals', desc: '调研报告配图技能', href: 'https://github.com/chx0506/doc-html5-visuals-skill' },

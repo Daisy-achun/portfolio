@@ -1,0 +1,21 @@
+:root {
+  --ink: #3d1f28;
+  --ink-soft: #7a5560;
+  --paper: #fff6f2;
+  --blush: #f7e4e1;
+  --petal: #e8b4b8;
+  --berry: #c45b6e;
+  --honey: #a67c4a;
+  --line: rgba(61, 31, 40, 0.14);
+  --font-display: 'Fraunces', 'Noto Serif SC', serif;
+  --font-cn: 'Noto Serif SC', 'Fraunces', serif;
+  --font-body: 'Outfit', 'Noto Sans SC', sans-serif;
+  --pad: clamp(1.25rem, 4.5vw, 3.75rem);
+  --max: 1080px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}

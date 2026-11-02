@@ -1,0 +1,50 @@
+/* ——— Connect ——— */
+.connect-list {
+  list-style: none;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  max-width: 28rem;
+}
+
+.connect-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.connect-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  transition: padding-left 0.3s ease;
+}
+
+.connect-list a:hover {
+  padding-left: 0.5rem;
+}
+
+.connect-label {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.35rem;
+}
+
+.connect-detail {
+  color: var(--ink-soft);
+}
+
+.site-footer {
+  margin-top: 4.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

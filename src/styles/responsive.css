@@ -1,0 +1,83 @@
+/* ——— Responsive ——— */
+@media (max-width: 860px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-visual {
+    max-width: 22rem;
+  }
+
+  .project {
+    grid-template-columns: 4.5rem 1fr auto;
+  }
+
+  .project-meta {
+    display: none;
+  }
+
+  .experiments ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .hero-veil {
+    background:
+      linear-gradient(180deg, rgba(255, 246, 242, 0.35) 0%, rgba(255, 246, 242, 0.55) 45%, rgba(255, 246, 242, 0.92) 100%),
+      linear-gradient(90deg, rgba(255, 246, 242, 0.55), transparent 80%);
+  }
+
+  .hero-brand {
+    font-size: clamp(3.6rem, 18vw, 5rem);
+  }
+
+  .project {
+    grid-template-columns: 1fr auto;
+  }
+
+  .project-code {
+    grid-column: 1 / -1;
+  }
+
+  .project-blurb .zh {
+    display: none;
+  }
+
+  .project-blurb .en {
+    display: inline;
+  }
+
+  .about-notes > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .post-row,
+  .blog-teaser-list a {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .nav-links {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

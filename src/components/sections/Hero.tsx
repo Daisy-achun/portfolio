@@ -1,7 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import { site } from '@/content'
 
 export function Hero() {
+  const { hero } = site
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -15,11 +17,7 @@ export function Hero() {
   return (
     <section ref={ref} className="hero" id="top">
       <motion.div className="hero-media" style={{ y: imgY, scale: imgScale }} aria-hidden="true">
-        <img
-          src="/media/hero-atmosphere.jpg"
-          alt=""
-          className="hero-photo"
-        />
+        <img src={hero.image} alt="" className="hero-photo" />
         <div className="hero-veil" />
       </motion.div>
 
@@ -30,7 +28,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.7 }}
         >
-          Daisy · 数学系阿纯
+          {hero.kicker}
         </motion.p>
 
         <motion.h1
@@ -39,7 +37,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.32, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
         >
-          hx chen
+          {hero.brand}
         </motion.h1>
 
         <motion.p
@@ -48,7 +46,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.75 }}
         >
-          能写代码，也能把故事讲完。
+          {hero.line}
         </motion.p>
 
         <motion.p
@@ -57,7 +55,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.68, duration: 0.7 }}
         >
-          Builder · creator · community lead in Beijing.
+          {hero.sub}
         </motion.p>
 
         <motion.div
@@ -66,16 +64,16 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.85, duration: 0.6 }}
         >
-          <a className="text-link" href="#work">
-            看作品 <span aria-hidden="true">↓</span>
+          <a className="text-link" href={hero.primaryCta.href}>
+            {hero.primaryCta.label} <span aria-hidden="true">↓</span>
           </a>
           <a
             className="text-link quiet"
-            href="https://github.com/chx0506"
+            href={hero.secondaryCta.href}
             target="_blank"
             rel="noreferrer"
           >
-            GitHub
+            {hero.secondaryCta.label}
           </a>
         </motion.div>
       </motion.div>

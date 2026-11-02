@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { displayDate, getAllPosts } from '../lib/posts'
+import { site } from '@/content'
+import { displayDate, getAllPosts } from './posts'
 
 export function BlogTeaser() {
-  const posts = getAllPosts().slice(0, 2)
+  const { blog } = site
+  const posts = getAllPosts().slice(0, blog.teaserCount)
 
   return (
     <section className="band blog-teaser" id="blog" aria-labelledby="blog-teaser-title">
@@ -13,9 +15,9 @@ export function BlogTeaser() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7 }}
       >
-        <p className="label">Blog · 博客</p>
-        <h2 id="blog-teaser-title">Notes from the loop</h2>
-        <p className="lede">写产品、办场子、讲故事。A place to keep publishing.</p>
+        <p className="label">{blog.label}</p>
+        <h2 id="blog-teaser-title">{blog.title}</h2>
+        <p className="lede">{blog.teaserLede}</p>
 
         <ul className="blog-teaser-list">
           {posts.map((post) => (
@@ -32,7 +34,7 @@ export function BlogTeaser() {
         </ul>
 
         <Link className="text-link blog-teaser-more" to="/blog">
-          全部文章 <span aria-hidden="true">→</span>
+          {blog.moreLabel} <span aria-hidden="true">→</span>
         </Link>
       </motion.div>
     </section>

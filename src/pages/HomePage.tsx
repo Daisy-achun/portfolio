@@ -1,8 +1,5 @@
-import { About } from '../components/About'
-import { BlogTeaser } from '../components/BlogTeaser'
-import { Connect } from '../components/Connect'
-import { Hero } from '../components/Hero'
-import { Work } from '../components/Work'
+import { About, Connect, Hero, Work } from '@/components/sections'
+import { BlogTeaser } from '@/features/blog/BlogTeaser'
 
 export function HomePage() {
   return (

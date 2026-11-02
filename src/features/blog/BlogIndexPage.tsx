@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { displayDate, getAllPosts } from '../lib/posts'
+import { site } from '@/content'
+import { displayDate, getAllPosts } from './posts'
 
 export function BlogIndexPage() {
+  const { blog } = site
   const posts = getAllPosts()
 
   return (
@@ -13,11 +15,9 @@ export function BlogIndexPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
       >
-        <p className="label">Blog · 博客</p>
-        <h1 className="blog-title">Notes from the loop</h1>
-        <p className="lede">
-          写产品、办场子、讲故事。Shipping, gathering, and the soft parts in between.
-        </p>
+        <p className="label">{blog.label}</p>
+        <h1 className="blog-title">{blog.title}</h1>
+        <p className="lede">{blog.indexLede}</p>
       </motion.header>
 
       <ol className="post-list">

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+/** Smooth-scroll to #hash when navigating between home sections. */
 export function ScrollToHash() {
   const { pathname, hash } = useLocation()
 

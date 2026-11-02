@@ -1,12 +1,9 @@
 import { motion } from 'framer-motion'
-
-const links = [
-  { label: '小红书', detail: '数学系阿纯', href: 'https://xhslink.cn/o/5GwCPPcIICG' },
-  { label: 'X', detail: '@achunmm', href: 'https://x.com/achunmm' },
-  { label: 'GitHub', detail: 'chx0506', href: 'https://github.com/chx0506' },
-]
+import { site } from '@/content'
 
 export function Connect() {
+  const { connect, footer } = site
+
   return (
     <section className="band connect" id="connect">
       <motion.div
@@ -15,16 +12,19 @@ export function Connect() {
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.7 }}
       >
-        <p className="label">Connect · 联系</p>
+        <p className="label">{connect.label}</p>
         <h2>
-          Say hi.
-          <br />
-          来聊。
+          {connect.titleLines.map((line) => (
+            <span key={line}>
+              {line}
+              <br />
+            </span>
+          ))}
         </h2>
-        <p className="lede">Products, hackathons, community — or just a good story.</p>
+        <p className="lede">{connect.lede}</p>
 
         <ul className="connect-list">
-          {links.map((l, i) => (
+          {connect.links.map((l, i) => (
             <motion.li
               key={l.label}
               initial={{ opacity: 0, x: -12 }}
@@ -42,8 +42,8 @@ export function Connect() {
       </motion.div>
 
       <footer className="site-footer">
-        <p>hx chen · Daisy · 数学系阿纯</p>
-        <p>build · ship · gather · keep soft</p>
+        <p>{footer.line1}</p>
+        <p>{footer.line2}</p>
       </footer>
     </section>
   )
