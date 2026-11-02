@@ -1,19 +1,24 @@
-import { About } from './components/About'
-import { Connect } from './components/Connect'
-import { Hero } from './components/Hero'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Nav } from './components/Nav'
-import { Work } from './components/Work'
+import { ScrollToHash } from './components/ScrollToHash'
+import { BlogIndexPage } from './pages/BlogIndexPage'
+import { BlogPostPage } from './pages/BlogPostPage'
+import { HomePage } from './pages/HomePage'
 
 export default function App() {
   return (
-    <div className="site">
-      <Nav />
-      <main>
-        <Hero />
-        <Work />
-        <About />
-        <Connect />
-      </main>
-    </div>
+    <BrowserRouter>
+      <div className="site">
+        <ScrollToHash />
+        <Nav />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/blog" element={<BlogIndexPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   )
 }
